@@ -4,7 +4,7 @@
 
 <h1 align="center">DreamPaper</h1>
 
-<p align="center"><strong>本地科研配图与学术幻灯片，从模板到成图一步到位。</strong></p>
+<p align="center"><strong>本地优先的科研配图与学术幻灯片工具，从模板到成图一步到位。</strong></p>
 
 <p align="center">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
@@ -29,7 +29,7 @@
 - **阶段 Hook**：事件 Hook 流式回传 design 日志，上下文 Hook 按阶段注入契约、清单、证据等 prompt section，可插拔
 - **案例记忆 + advisor**：design 产物沉淀为案例，CJK 二元组 FTS5 召回相似历史任务，advisor 角色比对后给出版式建议；任务可打 优 / 良 / 差 反哺后续召回
 - **视觉 grounding**：科研图与幻灯片都会从输入里识别产品与仪器，联网检索外观描述，引导制图模型画实物而非文字方框；未配置检索模型时自动跳过
-- **全程本地**：配置与产物落在 `~/.dreampaper/`，密钥不进仓库
+- **本地存储、自带凭据外发推理**：配置（含 API 密钥）、模板、任务历史、案例记忆与生成产物保存在你的本地设备（不会进入仓库）；模型推理与联网检索请求会使用你提供的凭据直接发送至你配置的第三方服务（详见 [PRIVACY.md](PRIVACY.md)）
 
 ---
 
@@ -294,6 +294,14 @@ macOS 部署目标为 13.0；现代 CI runner 的门禁通过不等同于已完�
 - **文字识别（OCR）完全离线**：识别引擎（纯 Rust 辅助进程 + ONNX Runtime）随安装包内置；首次使用时按提示下载 PP-OCRv6 medium 检测/识别模型与文字方向分类模型（约 133 MiB，来源与校验值锁定在应用内），之后图片与识别结果都不会离开本机。设置页可查看引擎版本、更新或删除模型。
 - 未安装模型时，纯色修补、裁剪与手工添加文字仍可使用。
 - 工作台数据位于应用数据目录的 `workbench/`（工程与源图快照）和 `ocr/`（模型）；设置页提供占用统计与只清理无引用快照的安全清理。
+
+---
+
+## 隐私与数据流说明
+
+DreamPaper 不设开发者服务端、不收集遥测数据。所有配置（含 API 密钥）、模板、任务历史、案例记忆、工作台工程及生成产物均保存在你的本地设备（Web/Python 模式位于 `~/.dreampaper/`，桌面版位于系统 `com.dreampaper.app` 应用数据目录）。
+
+但需要注意的是，AI 规划、出图与视觉检索**并非全部离线处理**：触发生成任务时，软件会使用你自行提供的凭据（API Key），将用户提供的资料、文档、图片、衍生提示词和检索词直接发送至你配置的第三方模型或搜索服务（如 OpenAI、Anthropic、Gemini、Tavily、Grok、兼容接口或默认的 DuckDuckGo 搜索端点）。有关外部传输、服务商责任、保留期限与删除方式的完整说明，请参阅 [PRIVACY.md](PRIVACY.md)。
 
 ---
 

@@ -4,7 +4,7 @@
 
 <h1 align="center">DreamPaper</h1>
 
-<p align="center"><strong>Local paper figures and academic slides — template in, publication-ready image out.</strong></p>
+<p align="center"><strong>Local-first paper figures and academic slides — template in, publication-ready image out.</strong></p>
 
 <p align="center">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
@@ -29,7 +29,7 @@
 - **Stage hooks** — event hooks stream the design log; context hooks inject contracts, inventories and evidence into each stage prompt as pluggable sections
 - **Case memory + advisor** — design products are kept as cases, recalled by CJK-bigram FTS5 similarity, and an advisor role compares them into layout advice; rate a task good / fair / poor to steer later recalls
 - **Visual grounding** — figure and slide jobs alike detect products and instruments in the input, search appearance cues, and push the drawing model toward real objects instead of labeled boxes (no master screenshot ever goes into a search request); the step is skipped when no search model is configured
-- **Fully local** — config and outputs under `~/.dreampaper/`; keys never enter the repo
+- **Local storage, BYOK external AI** — local configuration (including API keys), task history, case memory, templates, and generated outputs stay on your device (never committed to the repo), while model and search requests send relevant inputs, derived prompts, and search queries to user-configured third-party services using the credentials you supply (see [PRIVACY.md](PRIVACY.md))
 
 ---
 
@@ -247,6 +247,14 @@ The **Simple Mode** switch in the top bar runs the prompt pipeline only: it stil
 | `~/.dreampaper/config.json` | model config |
 | `~/.dreampaper/assets/` | uploads |
 | `~/.dreampaper/jobs/` | job logs and images |
+
+---
+
+## Privacy & Data Flow
+
+DreamPaper stores your local configuration (including API keys), templates, task history, case memory, Workbench projects, and generated outputs on your own device (`~/.dreampaper/` for Web/Python mode, or the OS `com.dreampaper.app` app-data directory for Desktop), and operates no developer backend or telemetry.
+
+However, generation and visual-grounding workflows are **not** processed entirely offline: model and search requests are sent directly from your device to the external AI and search services you configure (such as OpenAI, Anthropic, Gemini, Tavily, Grok, compatible API gateways, or the default DuckDuckGo search endpoint), and you must supply the applicable service credentials. See [PRIVACY.md](PRIVACY.md) for full details on external transmissions, provider responsibility, retention, and deletion.
 
 ---
 
